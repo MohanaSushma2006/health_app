@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+
+            /* Background Gradient */
+            background: linear-gradient(to right, #667eea, #764ba2);
+
+            /* Center content */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+
+            height: 100vh;
+        }
+
+        /* Heading */
+        h1 {
+            color: white;
+            margin-bottom: 20px;
+            font-size: 28px;
+        }
+
+        /* Login Card */
+        .container {
+            background: #fff;
+            padding: 25px;
+            border-radius: 10px;
+
+            width: 90%;
+            max-width: 350px;
+
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+
+        h2 {
+            margin-bottom: 15px;
+        }
+
+        /* Input Fields */
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        /* Button */
+        button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+
+            border: none;
+            border-radius: 5px;
+
+            background-color: #667eea;
+            color: white;
+
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background-color: #5a67d8;
+        }
+
+        /* Link */
+        a {
+            display: block;
+            margin-top: 10px;
+            color: #667eea;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 22px;
+            }
+
+            .container {
+                padding: 15px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <h1>Health Prediction System</h1>
+
+    <div class="container">
+        <h2>Login</h2>
+
+    
+            <form method="POST" action="/login/">
+              {% csrf_token %}
+
+            <input type="text" name="username" placeholder="Username" required>
+            <input type="password" name="password" placeholder="Password" required>
+
+            <button type="submit">Login</button>
+        </form>
+
+        <a href="{% url 'register' %}">Create New Account</a>
+         <a href="{% url 'forgot' %}">Forgot Password?</a>
+
+    </div>
+    
+</body>
+</html>
